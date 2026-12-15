@@ -98,7 +98,8 @@ public final class CrackKomarickClient implements ClientModInitializer {
         if (SETTINGS.armor) {
             StringBuilder armorText = new StringBuilder("Броня: ");
             boolean hasArmor = false;
-            for (var stack : client.player.getArmorItems()) {
+            for (int slot = 0; slot < 4; slot++) {
+                var stack = client.player.getInventory().getArmorStack(slot);
                 if (!stack.isEmpty()) {
                     if (hasArmor) armorText.append(" | ");
                     int max = stack.getMaxDamage();
