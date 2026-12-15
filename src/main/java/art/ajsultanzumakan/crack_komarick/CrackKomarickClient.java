@@ -9,6 +9,8 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
+import net.minecraft.entity.EquipmentSlot;
+import net.minecraft.item.ItemStack;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
@@ -98,16 +100,10 @@ public final class CrackKomarickClient implements ClientModInitializer {
         if (SETTINGS.armor) {
             StringBuilder armorText = new StringBuilder("Броня: ");
             boolean hasArmor = false;
-            for (int slot = 0; slot < 4; slot++) {
-                var stack = client.player.getInventory().getArmorStack(slot);
-                if (!stack.isEmpty()) {
-                    if (hasArmor) armorText.append(" | ");
-                    int max = stack.getMaxDamage();
-                    int remaining = max <= 0 ? 100 : (max - stack.getDamage()) * 100 / max;
-                    armorText.append(stack.getName().getString()).append(" ").append(remaining).append("%");
-                    hasArmor = true;
-                }
-            }
+            hasArmor = appendArmor(armorText, client.player.getEquippedStack(EquipmentSlot.HEAD), hasArmor);
+            hasArmor = appendArmor(armorText, client.player.getEquippedStack(EquipmentSlot.CHEST), hasArmor);
+            hasArmor = appendArmor(armorText, client.player.getEquippedStack(EquipmentSlot.LEGS), hasArmor);
+            hasArmor = appendArmor(armorText, client.player.getEquippedStack(EquipmentSlot.FEET), hasArmor);
             if (!hasArmor) armorText.append("нет");
             drawLine(context, client, armorText.toString(), y, 0xFFFFC6A5);
         }
@@ -119,6 +115,15 @@ public final class CrackKomarickClient implements ClientModInitializer {
             context.fill(centerX - 1, centerY - 5, centerX + 2, centerY + 6, color);
             context.fill(centerX - 5, centerY - 1, centerX + 6, centerY + 2, color);
         }
+    }
+
+    private static boolean appendArmor(StringBuilder text, ItemStack stack, boolean hasArmor) {
+        if (stack.isEmpty()) return hasArmor;
+        if (hasArmor) text.append(" | ");
+        int max = stack.getMaxDamage();
+        int remaining = max <= 0 ? 100 : (max - stack.getDamage()) * 100 / max;
+        text.append(stack.getName().getString()).append(" ").append(remaining).append("%");
+        return true;
     }
 
     private static void drawLine(DrawContext context, MinecraftClient client,
