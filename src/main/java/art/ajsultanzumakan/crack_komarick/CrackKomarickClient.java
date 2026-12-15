@@ -3,8 +3,8 @@ package art.ajsultanzumakan.crack_komarick;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.fabricmc.fabric.api.client.rendering.v1.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.VanillaHudElements;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.option.KeyBinding;
@@ -24,7 +24,7 @@ public final class CrackKomarickClient implements ClientModInitializer {
                 "key.crack_komarick.open_menu",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_RIGHT_SHIFT,
-                "category.crack_komarick"
+                KeyBinding.Category.create(Identifier.of(MOD_ID, "main"))
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -64,7 +64,7 @@ public final class CrackKomarickClient implements ClientModInitializer {
         }
         if (SETTINGS.direction) {
             context.drawTextWithShadow(client.textRenderer,
-                    Text.literal("Направление: " + client.player.getHorizontalFacing().getName()),
+                    Text.literal("Направление: " + client.player.getHorizontalFacing().asString()),
                     8, y, 0xFFFFFFFF);
         }
     }
