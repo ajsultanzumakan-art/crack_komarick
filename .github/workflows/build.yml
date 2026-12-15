@@ -19,7 +19,7 @@ jobs:
       - name: Установить Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.1.0'
+          gradle-version: '9.2.0'
       - name: Собрать мод
         run: gradle build
       - name: Загрузить JAR
