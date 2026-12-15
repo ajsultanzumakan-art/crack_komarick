@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "crack_komarick",
+  "version": "${version}",
+  "name": "crack_komarick",
+  "description": "Клиентский визуальный мод с русским интерфейсом.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "art.ajsultanzumakan.crack_komarick.CrackKomarickClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
