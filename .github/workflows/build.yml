@@ -1,0 +1,29 @@
+name: Сборка crack_komarick
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получить исходники
+        uses: actions/checkout@v4
+      - name: Установить Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Установить Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.1.0'
+      - name: Собрать мод
+        run: gradle build
+      - name: Загрузить JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: crack_komarick
+          path: build/libs/*.jar
